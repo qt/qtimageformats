@@ -590,8 +590,10 @@ bool QTiffHandlerPrivate::readNextImage(QImage *image)
     if (!TIFFGetField(tiff, TIFFTAG_RESOLUTIONUNIT, &resUnit))
         resUnit = RESUNIT_INCH;
 
+    constexpr float maxRes = 20000000; // Just ensuring the dpm value will fit in int
     if (TIFFGetField(tiff, TIFFTAG_XRESOLUTION, &resX)
-        && TIFFGetField(tiff, TIFFTAG_YRESOLUTION, &resY)) {
+        && TIFFGetField(tiff, TIFFTAG_YRESOLUTION, &resY)
+        && resX > 0 && resX <= maxRes && resY > 0 && resY <= maxRes) {
 
         switch(resUnit) {
         case RESUNIT_CENTIMETER:
