@@ -5,6 +5,10 @@
 ## QMacJp2Plugin Plugin:
 #####################################################################
 
+qt_internal_find_apple_system_framework(FWCoreFoundation CoreFoundation)
+qt_internal_find_apple_system_framework(FWCoreGraphics CoreGraphics)
+qt_internal_find_apple_system_framework(FWImageIO ImageIO)
+
 qt_internal_add_plugin(QMacJp2Plugin
     OUTPUT_NAME qmacjp2
     PLUGIN_TYPE imageformats
