@@ -58,7 +58,7 @@ qt_feature_definition("jasper" "QT_NO_IMAGEFORMAT_JASPER" NEGATE)
 qt_feature("mng" PRIVATE
     LABEL "MNG"
     AUTODETECT OFF
-    CONDITION Libmng_FOUND
+    CONDITION QT_FEATURE_imageformatplugin AND Libmng_FOUND
     ENABLE INPUT_mng STREQUAL 'yes'
     DISABLE INPUT_mng STREQUAL 'no'
 )
@@ -84,6 +84,26 @@ qt_feature("system-webp" PRIVATE SYSTEM_LIBRARY
     ENABLE INPUT_webp STREQUAL 'system'
     DISABLE INPUT_webp STREQUAL 'qt'
 )
+qt_feature("imageformat_tga" PRIVATE
+    LABEL "TGA"
+    CONDITION QT_FEATURE_imageformatplugin
+)
+qt_feature("imageformat_wbmp" PRIVATE
+    LABEL "WBMP"
+    CONDITION QT_FEATURE_imageformatplugin
+)
+qt_feature("imageformat_icns" PRIVATE
+    LABEL "ICNS"
+    CONDITION QT_FEATURE_imageformatplugin AND QT_FEATURE_regularexpression
+)
+qt_feature("imageformat_macheif" PRIVATE
+    LABEL "HEIF (Apple ImageIO)"
+    CONDITION APPLE AND QT_FEATURE_imageformatplugin
+)
+qt_feature("imageformat_macjp2" PRIVATE
+    LABEL "JPEG 2000 (Apple ImageIO)"
+    CONDITION APPLE AND QT_FEATURE_imageformatplugin AND NOT QT_FEATURE_jasper
+)
 qt_configure_add_summary_section(NAME "Further Image Formats")
 qt_configure_add_summary_entry(ARGS "jasper")
 qt_configure_add_summary_entry(ARGS "mng")
@@ -91,4 +111,9 @@ qt_configure_add_summary_entry(ARGS "tiff")
 qt_configure_add_summary_entry(ARGS "system-tiff")
 qt_configure_add_summary_entry(ARGS "webp")
 qt_configure_add_summary_entry(ARGS "system-webp")
+qt_configure_add_summary_entry(ARGS "imageformat_tga")
+qt_configure_add_summary_entry(ARGS "imageformat_wbmp")
+qt_configure_add_summary_entry(ARGS "imageformat_icns")
+qt_configure_add_summary_entry(ARGS "imageformat_macheif")
+qt_configure_add_summary_entry(ARGS "imageformat_macjp2")
 qt_configure_end_summary_section() # end of "Further Image Formats" section
