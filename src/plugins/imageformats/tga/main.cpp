@@ -8,10 +8,6 @@
 
 #ifndef QT_NO_IMAGEFORMATPLUGIN
 
-#ifdef QT_NO_IMAGEFORMAT_TGA
-#undef QT_NO_IMAGEFORMAT_TGA
-#endif
-
 #include "qtgahandler.h"
 
 QT_BEGIN_NAMESPACE

@@ -8,9 +8,6 @@
 
 #ifndef QT_NO_IMAGEFORMATPLUGIN
 
-#ifdef QT_NO_IMAGEFORMAT_MNG
-#undef QT_NO_IMAGEFORMAT_MNG
-#endif
 #include "qmnghandler_p.h"
 
 #include <qiodevice.h>

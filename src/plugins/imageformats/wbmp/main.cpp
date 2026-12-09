@@ -7,10 +7,6 @@
 
 #ifndef QT_NO_IMAGEFORMATPLUGIN
 
-#ifdef QT_NO_IMAGEFORMAT_WBMP
-#undef QT_NO_IMAGEFORMAT_WBMP
-#endif
-
 #include "qwbmphandler_p.h"
 
 QT_BEGIN_NAMESPACE
